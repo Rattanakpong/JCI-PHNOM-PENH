@@ -40,6 +40,12 @@ export function SiteHeader() {
       icon: "landmark" as const,
       logo: "/brand/logo-main.png",
     },
+    {
+      href: "/about#partners-sponsors",
+      label: t("partners"),
+      description: t("partnersDesc"),
+      icon: "handshake" as const,
+    },
   ];
 
   // Flat list for the mobile menu — the "About" dropdown group expands

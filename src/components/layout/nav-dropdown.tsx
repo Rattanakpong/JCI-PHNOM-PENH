@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ArrowRight, Globe, Landmark, FolderKanban, CalendarDays } from "lucide-react";
+import { ChevronDown, ArrowRight, Globe, Landmark, FolderKanban, CalendarDays, Handshake } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-const ICONS = { globe: Globe, landmark: Landmark, folder: FolderKanban, calendar: CalendarDays } as const;
+const ICONS = { globe: Globe, landmark: Landmark, folder: FolderKanban, calendar: CalendarDays, handshake: Handshake } as const;
 
 // Per-item accent, cycling through the brand palette.
 const ACCENTS = [

@@ -264,7 +264,7 @@ export default async function AboutPage({
         </div>
       </section>
 
-      <section className="section-y border-t border-border bg-surface">
+      <section id="partners-sponsors" className="section-y scroll-mt-24 border-t border-border bg-surface">
         <div className="section">
           <Reveal>
             <h2 className="text-3xl font-bold text-brand-navy">{t("partnersSponsorsTitle")}</h2>
