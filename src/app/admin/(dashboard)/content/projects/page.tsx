@@ -179,7 +179,7 @@ export default async function AdminProjectsPage() {
           </form>
 
           {projects.some((p) => p.photos.length > 0) && (
-            <div className="space-y-6 border-t border-border pt-4">
+            <div className="space-y-2 border-t border-border pt-4">
               {projects.filter((p) => p.photos.length > 0).map((project) => {
                 const title = parseLocalizedText(project.title);
                 const photosByYear = new Map<number, typeof project.photos>();
@@ -187,35 +187,42 @@ export default async function AdminProjectsPage() {
                   photosByYear.set(photo.year, [...(photosByYear.get(photo.year) ?? []), photo]);
                 }
                 return (
-                  <div key={project.id} className="space-y-3">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-brand-navy/50">
-                      {title.en}
-                    </p>
-                    {[...photosByYear.entries()].map(([year, photos]) => (
-                      <div key={year} className="space-y-2">
-                        <p className="text-xs font-medium text-brand-navy/60">{year}</p>
-                        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6">
-                          {photos.map((photo) => (
-                            <li key={photo.id} className="group relative overflow-hidden rounded-xl border border-border">
-                              {/* eslint-disable-next-line @next/next/no-img-element -- admin thumbnail of an uploaded file */}
-                              <img
-                                src={photo.url}
-                                alt={`${title.en} activity photo, ${year}`}
-                                className="aspect-[4/3] w-full object-cover"
-                              />
-                              <div className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100">
-                                <ConfirmDeleteForm
-                                  action={deleteProjectPhoto}
-                                  id={photo.id}
-                                  confirmMessage="Delete this photo?"
+                  <details key={project.id} className="group rounded-xl border border-border px-3 py-2">
+                    <summary className="flex cursor-pointer list-none items-center justify-between text-sm">
+                      <span className="font-medium text-brand-navy">{title.en}</span>
+                      <span className="text-xs text-brand-navy/50">
+                        {project.photos.length} photo{project.photos.length === 1 ? "" : "s"}
+                        <span className="ml-2 text-brand-navy/30 group-open:hidden">show ▾</span>
+                        <span className="ml-2 hidden text-brand-navy/30 group-open:inline">hide ▴</span>
+                      </span>
+                    </summary>
+                    <div className="mt-3 space-y-3">
+                      {[...photosByYear.entries()].map(([year, photos]) => (
+                        <div key={year} className="space-y-2">
+                          <p className="text-xs font-medium text-brand-navy/60">{year}</p>
+                          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                            {photos.map((photo) => (
+                              <li key={photo.id} className="group/photo relative overflow-hidden rounded-lg border border-border">
+                                {/* eslint-disable-next-line @next/next/no-img-element -- admin thumbnail of an uploaded file */}
+                                <img
+                                  src={photo.url}
+                                  alt={`${title.en} activity photo, ${year}`}
+                                  className="aspect-[4/3] w-full object-cover"
                                 />
-                              </div>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
+                                <div className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity group-hover/photo:opacity-100">
+                                  <ConfirmDeleteForm
+                                    action={deleteProjectPhoto}
+                                    id={photo.id}
+                                    confirmMessage="Delete this photo?"
+                                  />
+                                </div>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
                 );
               })}
             </div>
