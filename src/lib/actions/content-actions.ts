@@ -30,6 +30,7 @@ function readProjectSchedule(formData: FormData) {
 
 function revalidateProjectPages(slug?: string) {
   for (const locale of ["en", "km"]) {
+    revalidatePath(`/${locale}`);
     revalidatePath(`/${locale}/projects`);
     revalidatePath(`/${locale}/events`);
     if (slug) revalidatePath(`/${locale}/projects/${slug}`);
