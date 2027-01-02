@@ -209,10 +209,14 @@ export function MembershipApplicationForm() {
 
   if (done) {
     return (
-      <Card className="overflow-hidden rounded-3xl border-none shadow-card-hover">
+      <Card className="relative overflow-hidden rounded-3xl border-none shadow-card-hover">
         <div className="h-1.5 w-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-gold" />
-        <CardContent className="flex flex-col items-center gap-4 py-14 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-teal/15 text-brand-teal">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-teal/15 blur-3xl" />
+          <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-brand-blue/10 blur-3xl" />
+        </div>
+        <CardContent className="flex flex-col items-center gap-4 py-16 text-center">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-teal/15 text-brand-teal shadow-[0_0_0_8px_rgb(78_205_196/0.08)]">
             <CheckCircle2 className="h-9 w-9" />
           </span>
           <p className="max-w-sm text-lg font-bold text-brand-navy">{t("success")}</p>
@@ -364,8 +368,12 @@ export function MembershipApplicationForm() {
   }
 
   return (
-    <Card className="overflow-hidden rounded-3xl border-none shadow-card-hover">
+    <Card className="relative overflow-hidden rounded-3xl border-none shadow-card-hover ring-1 ring-brand-navy/5">
       <div className="h-1.5 w-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-gold" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-teal/10 blur-3xl" />
+        <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-brand-blue/10 blur-3xl" />
+      </div>
       <CardContent className="pt-8">
         <Stepper steps={steps.map((s) => s.title)} currentStep={stepIndex} />
         <p className="-mt-3 mb-6 text-xs font-medium text-muted-foreground sm:hidden">
@@ -378,8 +386,8 @@ export function MembershipApplicationForm() {
           )}
 
           <div key={currentStep.key} className="animate-in fade-in slide-in-from-right-3 duration-300">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue">
+            <div className="mb-5 flex items-center gap-3 border-b border-border pb-5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-blue/15 to-brand-teal/10 text-brand-blue ring-1 ring-brand-blue/10">
                 <StepIcon className="h-5 w-5" />
               </span>
               <h2 className="text-lg font-bold text-brand-navy">{currentStep.title}</h2>
@@ -490,7 +498,12 @@ export function MembershipApplicationForm() {
             )}
           </div>
 
-          <div className={cn("flex items-center gap-3 pt-4", stepIndex === 0 ? "justify-end" : "justify-between")}>
+          <div
+            className={cn(
+              "flex items-center gap-3 border-t border-border pt-5",
+              stepIndex === 0 ? "justify-end" : "justify-between",
+            )}
+          >
             {stepIndex > 0 && (
               <Button type="button" variant="ghost" onClick={goBack}>
                 <ChevronLeft className="h-4 w-4" />
@@ -498,7 +511,12 @@ export function MembershipApplicationForm() {
               </Button>
             )}
 
-            <Button type="submit" size="lg" disabled={isSubmitting}>
+            <Button
+              type="submit"
+              size="lg"
+              disabled={isSubmitting}
+              className="shadow-[0_8px_20px_-6px_rgb(0_136_206/0.45)]"
+            >
               {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {isLastStep ? t("submit") : t("next")}
               {!isLastStep && <ChevronRight className="h-4 w-4" />}

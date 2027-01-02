@@ -76,6 +76,7 @@
     }
   },
   "joinPage": {
+    "eyebrow": "Become a Member",
     "title": "Join Us",
     "description": "Welcome to JCI Cambodia! Tell us a bit about yourself and we'll start your journey toward becoming a member of JCI Phnom Penh.",
     "submit": "Submit My Application",
