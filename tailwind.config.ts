@@ -73,8 +73,8 @@ const config: Config = {
         },
         shimmer: { from: { backgroundPosition: "0% 50%" }, to: { backgroundPosition: "200% 50%" } },
         "kbach-fade": {
-          "0%, 100%": { opacity: "0.025" },
-          "50%": { opacity: "0.06" },
+          "0%, 100%": { opacity: "0.05" },
+          "50%": { opacity: "0.18" },
         },
       },
       animation: {
@@ -84,7 +84,7 @@ const config: Config = {
         float: "float 6s ease-in-out infinite",
         blob: "blob 14s ease-in-out infinite",
         shimmer: "shimmer 6s linear infinite",
-        "kbach-fade": "kbach-fade 12s ease-in-out infinite",
+        "kbach-fade": "kbach-fade 7s ease-in-out infinite",
       },
     },
   },

@@ -18,7 +18,7 @@ export function SiteFooter() {
       </div>
 
       {/* Logo + three link columns in one row; on phones the logo takes its own row above the columns */}
-      <div className="section relative z-10 grid grid-cols-3 gap-x-6 gap-y-8 py-14 sm:grid-cols-4 sm:gap-10">
+      <div className="section relative z-10 grid grid-cols-3 gap-x-6 gap-y-10 py-16 sm:grid-cols-4 sm:gap-10">
         <div className="col-span-3 sm:col-span-1">
           <Image
             src="/brand/logo-white.png"
@@ -30,25 +30,25 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="mb-3 text-sm font-semibold text-white">{t("about")}</p>
-          <ul className="space-y-2 text-sm">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-brand-gold/90">{t("about")}</p>
+          <ul className="space-y-2.5 text-sm">
             <li>
-              <Link href="/about" className="hover:text-brand-teal">
+              <Link href="/about" className="inline-block transition-colors hover:text-brand-teal">
                 {t("about")}
               </Link>
             </li>
             <li>
-              <Link href="/about/jci-cambodia" className="hover:text-brand-teal">
+              <Link href="/about/jci-cambodia" className="inline-block transition-colors hover:text-brand-teal">
                 {t("jciCambodia")}
               </Link>
             </li>
             <li>
-              <Link href="/members" className="hover:text-brand-teal">
+              <Link href="/members" className="inline-block transition-colors hover:text-brand-teal">
                 {t("members")}
               </Link>
             </li>
             <li>
-              <Link href="/projects" className="hover:text-brand-teal">
+              <Link href="/projects" className="inline-block transition-colors hover:text-brand-teal">
                 {t("projects")}
               </Link>
             </li>
@@ -56,20 +56,22 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="mb-3 text-sm font-semibold text-white">{t("eventsAndNews")}</p>
-          <ul className="space-y-2 text-sm">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-brand-gold/90">
+            {t("eventsAndNews")}
+          </p>
+          <ul className="space-y-2.5 text-sm">
             <li>
-              <Link href="/events" className="hover:text-brand-teal">
+              <Link href="/events" className="inline-block transition-colors hover:text-brand-teal">
                 {t("events")}
               </Link>
             </li>
             <li>
-              <Link href="/news" className="hover:text-brand-teal">
+              <Link href="/news" className="inline-block transition-colors hover:text-brand-teal">
                 {t("news")}
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-brand-teal">
+              <Link href="/contact" className="inline-block transition-colors hover:text-brand-teal">
                 {t("contact")}
               </Link>
             </li>
@@ -77,10 +79,10 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="mb-3 text-sm font-semibold text-white">{t("join")}</p>
-          <ul className="space-y-2 text-sm">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-brand-gold/90">{t("join")}</p>
+          <ul className="space-y-2.5 text-sm">
             <li>
-              <Link href="/join" className="hover:text-brand-teal">
+              <Link href="/join" className="inline-block transition-colors hover:text-brand-teal">
                 {t("join")}
               </Link>
             </li>
@@ -88,7 +90,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="section relative z-10 border-t border-white/10 py-6 text-xs text-white/50">
+      <div className="section relative z-10 flex items-center border-t border-white/10 py-6 text-xs text-white/50">
         © {new Date().getFullYear()} JCI Phnom Penh. All rights reserved.
       </div>
     </footer>
