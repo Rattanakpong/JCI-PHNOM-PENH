@@ -1,25 +1,33 @@
-// Decorative motifs loosely inspired by traditional Khmer "kbach" scrollwork
-// (the curling leaf/flame ornament seen on Cambodian temple carvings and
-// textiles). Drawn as simple original line art here — not a reproduction of
-// any specific existing artwork — so they're free to recolor and reuse.
-import { cn } from "@/lib/utils";
+// Khmer "kbach" ornament — traditional Cambodian floral/lotus scrollwork.
+// Path data sourced from the user-supplied kbach-khmer-58.svg (also kept as
+// a static asset at public/brand/kbach-khmer-58.svg), with `fill` swapped
+// for `currentColor` so both uses below can be recolored via a `text-*`
+// class on the wrapping element.
+const KBACH_PATH_1 =
+  "M126.97,30.51l7.32,5.24c7.89,5.65,16.47,13.71,21.59,22,6.75,10.8,8.57,22.56,2.54,34.34,11.48-6.07,23.19-4.6,33.87,1.79,8.09,4.73,16.51,13.58,21.96,21.14l6.06,8.41-5.45,7.69c-3.56,5.02-7.53,9.54-11.98,13.79-5.85,5.6-13.21,10.64-21.09,12.8-7.66,2.1-15.68,1.24-22.68-2.46-.08-.04-.17-.07-.22-.08-.06-.02-.07.17.05.39,3.75,6.94,4.75,15.53,2.48,23.26-1.09,3.71-2.49,6.92-4.49,10.19-2.47,4.04-5.37,7.64-8.68,11.05-4.27,4.41-8.84,8.36-13.85,11.9l-7.09,5.01-7.85-5.58c-8.05-5.72-16.9-14.2-21.91-22.77-6.26-10.51-7.67-22.21-1.76-33.3-11.07,6.05-22.66,4.83-33.27-1.35-8.66-5.01-17.05-13.76-22.88-21.83l-5.74-7.94v-.32l5.7-7.98c5.28-7.38,12.25-14.73,19.74-19.89,11.09-7.59,23.45-10.07,36.07-3.67-6.34-12.14-4.48-24.24,2.63-35.22,5.72-8.82,14.79-16.81,23.35-22.8,1.84-1.29,3.6-2.46,5.25-3.82h.32ZM151.4,95.57c9.05-11.77,8.53-24.26.57-36.46-4.91-7.53-12.87-15.01-20.18-20.19l-4.94-3.5-4.71,3.35c-4.72,3.35-9.03,7.06-13.09,11.2-13.06,13.31-19.23,29.53-6.58,45.85,13.83-12.47,34.95-12.6,48.93-.24ZM136.21,155.78c5.05-1.45,9.41-4.08,13.22-7.53,13.61-12.3,14.76-33.25,2.15-46.87-.76-.82-1.59-1.67-2.41-2.41-12.43-11.3-31.05-11.35-43.69-.49-10,8.59-14.26,22.18-10.3,35,1.77,5.73,5.39,11.16,9.89,15.15,8.46,7.51,20.13,10.31,31.13,7.15ZM200.07,142.02c3.79-3.64,7.2-7.29,10.21-11.49l5.08-7.07-4.21-5.85c-3.09-4.3-6.51-8.21-10.3-11.92-10.52-10.3-24.49-17.62-39.07-10.78-2.46,1.16-4.67,2.57-6.81,4.24,12.48,13.86,12.55,34.91.29,48.85,2.51,1.94,5.06,3.53,7.92,4.71,9.42,3.95,18.71,2.02,27.17-3.17,3.52-2.16,6.67-4.61,9.71-7.52ZM73.74,154.37c9.39,2.43,17.96-.14,25.38-6.06-12.5-13.92-12.52-34.91-.23-48.92-7.8-6.08-16.99-8.32-26.51-5.38-11.47,3.38-22.92,14.98-29.66,24.51l-3.89,5.5,4,5.64c3.85,5.42,8.27,10.28,13.26,14.67s11.12,8.37,17.66,10.05ZM121.65,208l5.66,4.03,3.3-2.31c10.85-7.59,23.87-19.44,27.15-32.77,2.35-9.26-.3-17.89-6.12-25.29-13.91,12.48-34.79,12.52-48.86.31-8.73,11.18-8.69,23.25-1.45,35.13,4.76,7.81,12.82,15.57,20.31,20.91Z";
+const KBACH_PATH_2 =
+  "M124.27,100.1c13.2-1.57,25,7.95,26.48,20.95,1.48,13.04-7.91,24.87-20.97,26.36-12.95,1.48-24.72-7.78-26.33-20.75-1.61-12.96,7.64-24.99,20.83-26.56ZM124.59,104.11c-10.98,1.4-18.56,11.48-17.14,22.21s11.27,18.38,22,17.07,18.6-11.22,17.28-22.05c-1.32-10.78-11.17-18.63-22.15-17.24Z";
 
-// A single curling leaf/flame motif, repeated on a diagonal grid as a very
-// low-opacity watermark texture. Color comes from `currentColor`, so wrap
-// this in an element with a `text-*` class to tint it.
+function KbachGlyph() {
+  return (
+    <>
+      <path d={KBACH_PATH_1} fill="currentColor" />
+      <path d={KBACH_PATH_2} fill="currentColor" />
+    </>
+  );
+}
+
+// The motif repeated on a diagonal grid as a very low-opacity watermark
+// texture. Color comes from `currentColor`, so wrap this in an element
+// with a `text-*` class to tint it.
 export function KbachPattern({ className, id = "kbach-tile" }: { className?: string; id?: string }) {
   return (
-    <svg aria-hidden className={cn("absolute inset-0 h-full w-full", className)}>
+    <svg aria-hidden className={className ?? "absolute inset-0 h-full w-full"}>
       <defs>
-        <pattern id={id} width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
-          <path
-            d="M48 14 C40 22 36 32 38 44 C30 40 22 42 16 50 C24 48 32 50 38 56 C30 58 24 64 22 74 C30 68 38 66 46 70 C44 60 46 50 54 44 C50 34 50 24 48 14 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.1"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+        <pattern id={id} width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+          <g transform="scale(0.32)">
+            <KbachGlyph />
+          </g>
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${id})`} />
@@ -27,24 +35,12 @@ export function KbachPattern({ className, id = "kbach-tile" }: { className?: str
   );
 }
 
-// A single larger flourish — four curling petals around a center point —
-// for a one-off accent (a card corner, a hero edge) rather than a tiled
-// texture. Color comes from `currentColor`.
+// A single full-size motif for a one-off accent (a card corner, a hero
+// edge) rather than a tiled texture. Color comes from `currentColor`.
 export function KbachFlourish({ className }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 120 120" className={className} fill="none">
-      {[0, 90, 180, 270].map((deg) => (
-        <path
-          key={deg}
-          transform={`rotate(${deg} 60 60)`}
-          d="M60 60 C60 46 54 34 42 28 C52 30 60 26 64 16 C66 28 72 34 84 34 C76 40 72 48 74 60 C68 54 62 54 60 60 Z"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      ))}
-      <circle cx="60" cy="60" r="3" fill="currentColor" />
+    <svg aria-hidden viewBox="0 0 250 250" className={className}>
+      <KbachGlyph />
     </svg>
   );
 }
