@@ -1,14 +1,26 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { KbachPattern, KbachFlourish } from "@/components/ui/kbach-pattern";
 
 export function SiteFooter() {
   const t = useTranslations("nav");
 
   return (
-    <footer className="bg-brand-navy text-white/80">
+    <footer className="relative isolate overflow-hidden bg-brand-navy text-white/80">
+      <div className="h-1 w-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-gold" />
+
+      {/* Decorative kbach ornament: a faint tiled watermark that slowly
+          cycles through the brand palette, plus one larger flourish drifting
+          and recoloring in the corner. Motion is slow (14s/40s) and opacity
+          stays low so the footer's actual content reads clearly on top. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0">
+        <KbachPattern className="absolute inset-0 h-full w-full animate-kbach-glow" id="kbach-footer" />
+        <KbachFlourish className="absolute -bottom-16 -right-10 h-72 w-72 animate-kbach-drift motion-reduce:animate-none" />
+      </div>
+
       {/* Logo + three link columns in one row; on phones the logo takes its own row above the columns */}
-      <div className="section grid grid-cols-3 gap-x-6 gap-y-8 py-14 sm:grid-cols-4 sm:gap-10">
+      <div className="section relative z-10 grid grid-cols-3 gap-x-6 gap-y-8 py-14 sm:grid-cols-4 sm:gap-10">
         <div className="col-span-3 sm:col-span-1">
           <Image
             src="/brand/logo-white.png"
@@ -78,7 +90,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="section border-t border-white/10 py-6 text-xs text-white/50">
+      <div className="section relative z-10 border-t border-white/10 py-6 text-xs text-white/50">
         © {new Date().getFullYear()} JCI Phnom Penh. All rights reserved.
       </div>
     </footer>
