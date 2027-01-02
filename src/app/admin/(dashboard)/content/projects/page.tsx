@@ -179,26 +179,42 @@ export default async function AdminProjectsPage() {
           </form>
 
           {projects.some((p) => p.photos.length > 0) && (
-            <div className="space-y-4 border-t border-border pt-4">
+            <div className="space-y-6 border-t border-border pt-4">
               {projects.filter((p) => p.photos.length > 0).map((project) => {
                 const title = parseLocalizedText(project.title);
+                const photosByYear = new Map<number, typeof project.photos>();
+                for (const photo of project.photos) {
+                  photosByYear.set(photo.year, [...(photosByYear.get(photo.year) ?? []), photo]);
+                }
                 return (
-                  <div key={project.id}>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-navy/50">
+                  <div key={project.id} className="space-y-3">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-brand-navy/50">
                       {title.en}
                     </p>
-                    <ul className="grid gap-2 sm:grid-cols-2">
-                      {project.photos.map((photo) => (
-                        <li key={photo.id} className="flex items-center justify-between gap-2 rounded-xl border border-border px-3 py-2 text-xs">
-                          <span className="truncate text-brand-navy/70">{photo.year} · {photo.url}</span>
-                          <ConfirmDeleteForm
-                            action={deleteProjectPhoto}
-                            id={photo.id}
-                            confirmMessage="Delete this photo?"
-                          />
-                        </li>
-                      ))}
-                    </ul>
+                    {[...photosByYear.entries()].map(([year, photos]) => (
+                      <div key={year} className="space-y-2">
+                        <p className="text-xs font-medium text-brand-navy/60">{year}</p>
+                        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6">
+                          {photos.map((photo) => (
+                            <li key={photo.id} className="group relative overflow-hidden rounded-xl border border-border">
+                              {/* eslint-disable-next-line @next/next/no-img-element -- admin thumbnail of an uploaded file */}
+                              <img
+                                src={photo.url}
+                                alt={`${title.en} activity photo, ${year}`}
+                                className="aspect-[4/3] w-full object-cover"
+                              />
+                              <div className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100">
+                                <ConfirmDeleteForm
+                                  action={deleteProjectPhoto}
+                                  id={photo.id}
+                                  confirmMessage="Delete this photo?"
+                                />
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
                 );
               })}
