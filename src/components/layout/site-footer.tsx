@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { KbachPattern, KbachFlourish } from "@/components/ui/kbach-pattern";
+import { KbachPattern } from "@/components/ui/kbach-pattern";
 
 export function SiteFooter() {
   const t = useTranslations("nav");
@@ -10,13 +10,11 @@ export function SiteFooter() {
     <footer className="relative isolate overflow-hidden bg-brand-navy text-white/80">
       <div className="h-1 w-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-gold" />
 
-      {/* Decorative kbach ornament: a faint tiled watermark that slowly
-          cycles through the brand palette, plus one larger flourish drifting
-          and recoloring in the corner. Motion is slow (14s/40s) and opacity
-          stays low so the footer's actual content reads clearly on top. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0">
-        <KbachPattern className="absolute inset-0 h-full w-full animate-kbach-glow" id="kbach-footer" />
-        <KbachFlourish className="absolute -bottom-16 -right-10 h-72 w-72 animate-kbach-drift motion-reduce:animate-none" />
+      {/* Decorative kbach ornament: a near-invisible tiled watermark, a
+          single flat white tone (no hue shifts) that just breathes in
+          opacity very slowly — texture, not a focal point. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 text-white">
+        <KbachPattern className="absolute inset-0 h-full w-full animate-kbach-fade motion-reduce:animate-none" id="kbach-footer" />
       </div>
 
       {/* Logo + three link columns in one row; on phones the logo takes its own row above the columns */}

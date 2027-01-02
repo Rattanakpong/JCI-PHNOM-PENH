@@ -72,16 +72,9 @@ const config: Config = {
           "66%": { transform: "translate(-20px, 20px) scale(0.95)" },
         },
         shimmer: { from: { backgroundPosition: "0% 50%" }, to: { backgroundPosition: "200% 50%" } },
-        "kbach-glow": {
-          "0%, 100%": { color: "rgb(78 205 196 / 0.10)" }, // brand-teal
-          "33%": { color: "rgb(244 196 48 / 0.10)" }, // brand-gold
-          "66%": { color: "rgb(0 136 206 / 0.14)" }, // brand-blue
-        },
-        "kbach-drift": {
-          "0%": { transform: "rotate(0deg)", color: "rgb(78 205 196 / 0.12)" },
-          "33%": { transform: "rotate(120deg)", color: "rgb(244 196 48 / 0.12)" },
-          "66%": { transform: "rotate(240deg)", color: "rgb(0 136 206 / 0.16)" },
-          "100%": { transform: "rotate(360deg)", color: "rgb(78 205 196 / 0.12)" },
+        "kbach-fade": {
+          "0%, 100%": { opacity: "0.025" },
+          "50%": { opacity: "0.06" },
         },
       },
       animation: {
@@ -91,8 +84,7 @@ const config: Config = {
         float: "float 6s ease-in-out infinite",
         blob: "blob 14s ease-in-out infinite",
         shimmer: "shimmer 6s linear infinite",
-        "kbach-glow": "kbach-glow 14s ease-in-out infinite",
-        "kbach-drift": "kbach-drift 40s linear infinite",
+        "kbach-fade": "kbach-fade 12s ease-in-out infinite",
       },
     },
   },
