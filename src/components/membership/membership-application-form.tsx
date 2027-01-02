@@ -26,6 +26,7 @@ import { Label } from "@/components/ui/label";
 import { RadioCardGroup } from "@/components/ui/radio-card-group";
 import { QuickPickInput } from "@/components/ui/quick-pick-input";
 import { Stepper } from "@/components/ui/stepper";
+import { KbachFlourish } from "@/components/ui/kbach-pattern";
 import {
   Select,
   SelectContent,
@@ -214,6 +215,7 @@ export function MembershipApplicationForm() {
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-teal/15 blur-3xl" />
           <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-brand-blue/10 blur-3xl" />
+          <KbachFlourish className="absolute -bottom-6 -right-6 h-40 w-40 text-brand-navy/[0.05]" />
         </div>
         <CardContent className="flex flex-col items-center gap-4 py-16 text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-teal/15 text-brand-teal shadow-[0_0_0_8px_rgb(78_205_196/0.08)]">
@@ -373,8 +375,9 @@ export function MembershipApplicationForm() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-teal/10 blur-3xl" />
         <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-brand-blue/10 blur-3xl" />
+        <KbachFlourish className="absolute -bottom-6 -right-6 h-40 w-40 text-brand-navy/[0.05]" />
       </div>
-      <CardContent className="pt-8">
+      <CardContent className="p-6 pt-8 sm:p-8 sm:pt-9">
         <Stepper steps={steps.map((s) => s.title)} currentStep={stepIndex} />
         <p className="-mt-3 mb-6 text-xs font-medium text-muted-foreground sm:hidden">
           {t("stepOf", { current: stepIndex + 1, total: steps.length })}
@@ -382,11 +385,13 @@ export function MembershipApplicationForm() {
 
         <form onSubmit={handleFormSubmit} className="space-y-6">
           {submitError && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{submitError}</p>
+            <p className="rounded-xl border border-red-100 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700">
+              {submitError}
+            </p>
           )}
 
           <div key={currentStep.key} className="animate-in fade-in slide-in-from-right-3 duration-300">
-            <div className="mb-5 flex items-center gap-3 border-b border-border pb-5">
+            <div className="mb-6 flex items-center gap-3 border-b border-border pb-5">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-blue/15 to-brand-teal/10 text-brand-blue ring-1 ring-brand-blue/10">
                 <StepIcon className="h-5 w-5" />
               </span>
@@ -394,7 +399,7 @@ export function MembershipApplicationForm() {
             </div>
 
             {currentStep.key === "membership" && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <RadioField
                   name="membershipStatus"
                   label={t("membershipStatusLabel")}
@@ -414,7 +419,7 @@ export function MembershipApplicationForm() {
             )}
 
             {currentStep.key === "personal" && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <TextField name="fullNameKhmer" label={t("fullNameKhmer")} />
                 <TextField name="fullNameEnglish" label={t("fullNameEnglish")} />
                 <RadioField
@@ -444,13 +449,13 @@ export function MembershipApplicationForm() {
             )}
 
             {currentStep.key === "student" && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <TextField name="schoolName" label={t("schoolName")} />
               </div>
             )}
 
             {currentStep.key === "employee" && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <TextField name="companyName" label={t("employeeCompanyName")} />
                 <QuickPickField
                   name="companyIndustry"
@@ -466,7 +471,7 @@ export function MembershipApplicationForm() {
             )}
 
             {currentStep.key === "business" && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <TextField name="companyName" label={t("businessCompanyName")} />
                 <QuickPickField
                   name="companyIndustry"
@@ -477,7 +482,7 @@ export function MembershipApplicationForm() {
             )}
 
             {currentStep.key === "final" && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <RadioField
                   name="referralSource"
                   label={t("referralSourceLabel")}
