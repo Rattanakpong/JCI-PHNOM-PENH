@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { KbachPattern } from "@/components/ui/kbach-pattern";
+import { KbachFlourish } from "@/components/ui/kbach-pattern";
 
 export function SiteFooter() {
   const t = useTranslations("nav");
@@ -10,11 +10,12 @@ export function SiteFooter() {
     <footer className="relative isolate overflow-hidden bg-brand-navy text-white/80">
       <div className="h-1 w-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-gold" />
 
-      {/* Decorative kbach ornament: a near-invisible tiled watermark, a
-          single flat white tone (no hue shifts) that just breathes in
-          opacity very slowly — texture, not a focal point. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 text-white">
-        <KbachPattern className="absolute inset-0 h-full w-full animate-kbach-fade motion-reduce:animate-none" id="kbach-footer" />
+      {/* Decorative kbach ornament: one large shape, heavily blurred into a
+          soft glow (the same blur-3xl blob language used in the site's
+          hero sections) instead of a crisp repeating print — reads as
+          ambient background, not a pattern, and just drifts gently. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
+        <KbachFlourish className="absolute -bottom-24 -right-16 h-[28rem] w-[28rem] text-brand-teal/15 blur-3xl motion-safe:animate-float" />
       </div>
 
       {/* Logo + three link columns in one row; on phones the logo takes its own row above the columns */}

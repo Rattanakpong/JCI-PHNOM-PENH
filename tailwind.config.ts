@@ -72,10 +72,6 @@ const config: Config = {
           "66%": { transform: "translate(-20px, 20px) scale(0.95)" },
         },
         shimmer: { from: { backgroundPosition: "0% 50%" }, to: { backgroundPosition: "200% 50%" } },
-        "kbach-fade": {
-          "0%, 100%": { opacity: "0.05" },
-          "50%": { opacity: "0.18" },
-        },
       },
       animation: {
         "fade-in": "fade-in 0.2s ease-out",
@@ -84,7 +80,6 @@ const config: Config = {
         float: "float 6s ease-in-out infinite",
         blob: "blob 14s ease-in-out infinite",
         shimmer: "shimmer 6s linear infinite",
-        "kbach-fade": "kbach-fade 7s ease-in-out infinite",
       },
     },
   },
