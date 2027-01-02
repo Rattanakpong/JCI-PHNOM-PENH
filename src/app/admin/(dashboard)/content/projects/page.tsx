@@ -196,10 +196,12 @@ export default async function AdminProjectsPage() {
                         <span className="ml-2 hidden text-brand-navy/30 group-open:inline">hide ▴</span>
                       </span>
                     </summary>
-                    <div className="mt-3 space-y-3">
+                    <div className="mt-3 space-y-4">
                       {[...photosByYear.entries()].map(([year, photos]) => (
-                        <div key={year} className="space-y-2">
-                          <p className="text-xs font-medium text-brand-navy/60">{year}</p>
+                        <div key={year} className="space-y-2 border-t border-border pt-3 first:border-t-0 first:pt-0">
+                          <Badge variant="outline" className="border-brand-navy/20 text-brand-navy/70">
+                            {year} · {photos.length} photo{photos.length === 1 ? "" : "s"}
+                          </Badge>
                           <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                             {photos.map((photo) => (
                               <li key={photo.id} className="group/photo relative overflow-hidden rounded-lg border border-border">
