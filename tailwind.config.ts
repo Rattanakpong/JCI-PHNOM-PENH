@@ -44,7 +44,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "var(--font-kantumruy)", "var(--font-noto-khmer)", "system-ui", "sans-serif"],
         khmer: ["var(--font-kantumruy)", "var(--font-noto-khmer)", "system-ui", "sans-serif"],
       },
       borderRadius: {
