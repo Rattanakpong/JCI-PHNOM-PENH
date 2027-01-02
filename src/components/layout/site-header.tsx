@@ -1,5 +1,3 @@
-import { existsSync } from "fs";
-import path from "path";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -10,18 +8,6 @@ import { Button } from "@/components/ui/button";
 const navLinkClassName =
   "whitespace-nowrap border-b-2 border-transparent py-6 text-sm font-medium xl:text-[15px] text-brand-navy/80 transition-colors hover:border-brand-blue hover:text-brand-blue";
 
-// Drop a JCI Cambodia logo at public/brand/jci-cambodia-logo.<ext> and the
-// About dropdown picks it up on the next request; until then it shows the
-// globe icon.
-function findBrandLogo(name: string): string | undefined {
-  for (const ext of ["png", "svg", "jpg", "jpeg", "webp"]) {
-    if (existsSync(path.join(process.cwd(), "public", "brand", `${name}.${ext}`))) {
-      return `/brand/${name}.${ext}`;
-    }
-  }
-  return undefined;
-}
-
 export function SiteHeader() {
   const t = useTranslations("nav");
 
@@ -31,7 +17,7 @@ export function SiteHeader() {
       label: t("jciCambodia"),
       description: t("jciCambodiaDesc"),
       icon: "globe" as const,
-      logo: findBrandLogo("jci-cambodia-logo"),
+      logo: "/brand/jci-cambodia-logo.png",
     },
     {
       href: "/about",
